@@ -36,6 +36,7 @@ function EventHooks:ProcessCombatQueue()
 end
 
 local function UpdateKeyInformation(playerData)    
+    if not playerData then return nil end
     -- get new key information
     local mapid, _, keyLevel = KeyMaster.CharacterInfo:GetOwnedKey()
     playerData.ownedKeyLevel = keyLevel
@@ -59,6 +60,10 @@ function EventHooks:NotifyEvent(event)
 
             -- update key data
             playerData = UpdateKeyInformation(playerData)
+            if not playerData then
+                KeyMaster:_DebugMsg("EventHooks:NotifyEvent", "EventHooks", "KEY_CHANGED skipped: player data not initialized yet")
+                return
+            end
             
             -- Store new data
             KeyMaster.UnitData:SetUnitData(playerData)
