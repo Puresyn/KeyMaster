@@ -56,9 +56,12 @@ function EventHooks:NotifyEvent(event)
 
             -- fetch self data
             local playerData = KeyMaster.UnitData:GetUnitDataByUnitId("player")
-
-            -- update key data
-            playerData = UpdateKeyInformation(playerData)
+            if playerData == nil then
+                playerData = KeyMaster.CharacterInfo:GetMyCharacterInfo()
+            else
+                -- update key information only if playerData already exists (to avoid overwriting other data)
+                playerData = UpdateKeyInformation(playerData)
+            end
             
             -- Store new data
             KeyMaster.UnitData:SetUnitData(playerData)

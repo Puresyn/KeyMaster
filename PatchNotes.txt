@@ -9,7 +9,7 @@ Updates:
 - None
 
 Fixes:
-- None
+- Fixed issue brought up by github user icey2488 regarding a lua error for players without a keystone getting one from vendor.
 
 Known Bugs/Issues:
 - None
