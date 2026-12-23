@@ -1,4 +1,4 @@
-## Interface: 120105
+## Interface: 120107
 ## Version: 1.6.0
 ## Title: |cffb09c60Key Master|r
 ## Title-ptBR: |cffb09c60Key Master|r
